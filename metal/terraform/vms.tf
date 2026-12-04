@@ -53,7 +53,7 @@ resource "proxmox_virtual_environment_vm" "node" {
   }
 
   network_device {
-    bridge      = var.network_bridge
+    bridge      = proxmox_network_linux_bridge.vmbr1.name
     mac_address = each.value.mac
   }
 
@@ -73,8 +73,10 @@ resource "proxmox_virtual_environment_vm" "node" {
     ip_config {
       ipv4 {
         address = "${each.value.ip}/${var.network_cidr_prefix}"
-        gateway = var.network_gateway
+        gateway = split("/", proxmox_network_linux_bridge.vmbr1.address)[0]
       }
     }
   }
+
+  depends_on = [terraform_data.vmbr1_nat]
 }

@@ -21,6 +21,12 @@ variable "proxmox_ssh_user" {
   default     = "root"
 }
 
+variable "proxmox_ssh_private_key_path" {
+  description = "Private key for SSH to the Proxmox host (installs the vmbr1 NAT unit). Null uses the SSH agent."
+  type        = string
+  default     = null
+}
+
 variable "proxmox_node" {
   description = "Proxmox node name (`pvesh get /nodes`)."
   type        = string
@@ -36,16 +42,6 @@ variable "template_vm_id" {
   description = "VMID of the Proxmox cloud-init template to clone (e.g. 1000 for fedora-cloud-init)."
   type        = number
   default     = 1000
-}
-
-variable "network_bridge" {
-  type    = string
-  default = "vmbr0"
-}
-
-variable "network_gateway" {
-  description = "Default gateway for k3s nodes."
-  type        = string
 }
 
 variable "network_cidr_prefix" {
@@ -86,16 +82,6 @@ variable "control_plane_endpoint" {
 variable "load_balancer_ip_pool" {
   description = "CIDR(s) Cilium hands out for LoadBalancer Services."
   type        = list(string)
-}
-
-variable "k3s_version" {
-  type    = string
-  default = "v1.30.4+k3s1"
-}
-
-variable "cilium_version" {
-  type    = string
-  default = "1.16.1"
 }
 
 # --- Node inventory -------------------------------------------------------
