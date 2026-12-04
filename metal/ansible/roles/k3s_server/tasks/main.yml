@@ -135,6 +135,13 @@
   delay: 10
   changed_when: false
 
+- name: Deploy CoreDNS custom config
+  when: inventory_hostname in groups['k3s_masters']
+  ansible.builtin.template:
+    src: coredns-custom.yaml.j2
+    dest: "{{ k3s_data_dir }}/server/manifests/coredns-custom.yaml"
+    mode: 0644
+
 - name: Get Kubernetes config file
   run_once: true
   delegate_to: "{{ groups['k3s_masters'][0] }}"

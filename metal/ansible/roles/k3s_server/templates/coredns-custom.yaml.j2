@@ -1,0 +1,15 @@
+# Something upstream drops plain UDP/53 answers to AAAA queries that come back
+# empty (NODATA/NXDOMAIN), e.g. github.com AAAA, so glibc resolvers stall ~5s
+# per search domain and Argo CD's git fetches time out. The cluster is
+# IPv4-only, so answer every AAAA query locally with an empty NOERROR instead
+# of forwarding it.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: coredns-custom
+  namespace: kube-system
+data:
+  no-aaaa.override: |
+    template IN AAAA . {
+        rcode NOERROR
+    }
